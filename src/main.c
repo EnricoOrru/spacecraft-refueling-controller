@@ -1,5 +1,7 @@
 #define _POSIX_C_SOURCE 200809L
 #define FAULT_INJECTION_CYCLE 30U
+#define PERIOD_NS 100000000L
+#define NS_PER_SECOND 1000000000L
 
 #include <stdio.h>
 #include <time.h>
@@ -57,10 +59,10 @@ int main(int argc, char *argv[])
         if (cycle == FAULT_INJECTION_CYCLE)
         {
             if (strcmp(scenario, "overpressure") == 0)
-                hardware.sensor_data.pressure_bar = MAX_PRESSURE_BAR;
+                hardware.sensor_data.pressure_bar = MAX_PRESSURE_BAR + 1.0f;
 
             else if (strcmp(scenario, "overtemperature") == 0)
-                hardware.sensor_data.temperature_c = MAX_TEMPERATURE_C;
+                hardware.sensor_data.temperature_c = MAX_TEMPERATURE_C + 15.0f;
 
             else if (strcmp(scenario, "docking") == 0)
                 hardware.sensor_data.docking_status = false;

@@ -281,22 +281,6 @@ static void test_restart_protection(void)
     assert(controller.controller_state == STATE_REFUELING);
     assert_actuators(&controller, true);
 }
-
-static void test_invalid_state(void)
-{
-    Controller controller;
-    SensorData sensors = safe_sensors();
-    ControllerCommands commands = {0};
-
-    controller_init(&controller);
-
-    controller.controller_state = (ControllerState)999;
-
-    controller_update(&controller, &sensors, &commands);
-
-    assert_fault(&controller, FAULT_INVALID_STATE);
-}
-
 static void test_unsafe_precheck(void)
 {
     Controller controller;
@@ -318,6 +302,20 @@ static void test_unsafe_precheck(void)
     controller_update(&controller, &sensors, &commands);
 
     assert_fault(&controller, FAULT_OVERPRESSURE);
+}
+static void test_invalid_state(void)
+{
+    Controller controller;
+    SensorData sensors = safe_sensors();
+    ControllerCommands commands = {0};
+
+    controller_init(&controller);
+
+    controller.controller_state = (ControllerState)999;
+
+    controller_update(&controller, &sensors, &commands);
+
+    assert_fault(&controller, FAULT_INVALID_STATE);
 }
 
 #define RUN_TEST(test)                \
@@ -341,8 +339,8 @@ int main(void)
     RUN_TEST(test_fault_priority);
     RUN_TEST(test_fault_latching_and_reset);
     RUN_TEST(test_restart_protection);
-    RUN_TEST(test_invalid_state);
     RUN_TEST(test_unsafe_precheck);
+    RUN_TEST(test_invalid_state);
 
     printf("\nAll controller tests passed.\n");
 
