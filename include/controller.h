@@ -1,3 +1,6 @@
+#ifndef CONTROLLER_H
+#define CONTROLLER_H
+
 #include <stdbool.h>
 
 #define MIN_FUEL_PERCENT 0.0f
@@ -62,3 +65,5 @@ typedef struct
 
 void controller_init(Controller *controller);
 void controller_update(Controller *controller, const SensorData *sensor_data, const ControllerCommands *controller_commands);
+
+#endif
